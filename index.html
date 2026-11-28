@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Khali Kursi – empty chairs, filled</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--surface:#fff;--ink:#14213d;--muted:#5d6579;--red:#d62839;--blue:#1d4e9e;--line:#dcd8cd;--ok:#1b7f4b;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -219,12 +219,126 @@ body{background-attachment:scroll}
 .deal:hover,.chip:hover,.btn:hover:not(:disabled),.rolecard:hover,.perk:hover,.mark:hover{transform:none;box-shadow:inherit}
 .rolecard:hover .chairart{transform:rotate(12deg) scale(1)}
 }
+/* fancy layer */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1px,transparent 1.5px);background-size:24px 24px}
+.ticket,.card,.deal,.loc{position:relative}
+.card,.deal,.loc,.stat{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px)}
+.card{border-radius:28px;padding:20px}
+.deal{border-radius:28px;padding:20px}
+.deal h3{font-size:1.3rem}
+h1 .wm em{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--blue) 30%,transparent))}
+.btn{letter-spacing:.01em;font-weight:800}
+.chip{font-weight:600}
+.mchar{display:block;width:84px;height:84px;margin:0 auto 6px;color:#ffb703;filter:drop-shadow(0 8px 12px rgba(20,33,61,.18));animation:hop 3.6s ease-in-out infinite}
+.mchar.l{margin:0 0 6px}
+.empty .mchar{width:100px;height:100px;color:#8fb0ff}
+.ticket .mchar{width:78px;height:78px;margin-bottom:0;color:#4fd08a}
+.spark{position:absolute;width:18px;height:18px;color:#ffb703;animation:twinkle 2.2s ease-in-out infinite}
+.spark.s2{width:12px;height:12px;color:var(--red);animation-delay:-1s}
+#login .ticket{overflow:visible}
+.rolecard .chairart{opacity:1;width:112px;height:112px;right:14px;top:12px;color:#fff;transform:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));animation:hop 3.6s ease-in-out infinite}
+.rolecard.shop .chairart{color:#ffe08a;animation-delay:-1.4s}
+.rolecard:hover .chairart{opacity:1;transform:scale(1.1) rotate(-5deg)}
+@keyframes hop{50%{transform:translateY(-7px)}}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.6) rotate(20deg)}}
+/* mature theme: obsidian + champagne gold */
+html:root:root{--bg:#0a0c11;--surface:#12151d;--ink:#ece7da;--muted:#8d8a80;--red:#c9a45c;--blue:#7d8fae;--line:#222733;--ok:#74c79a;color-scheme:dark}
+.pole{height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.wm em,.rolewrap h2,.card h2,.deal h3,.rolecard .big,.stat b{font-family:"Playfair Display",Georgia,serif}
+.rolewrap h2,.card h2,.deal h3{font-weight:600}
+.wm em{font-weight:700;letter-spacing:-.02em;background:linear-gradient(100deg,var(--red) 25%,#fff4d6 50%,var(--red) 75%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 5.5s linear infinite}
+.wm em::after{background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 10px)}
+.mark{background:linear-gradient(135deg,#e2c283,#a67c37);color:#15110a;transform:none;border-radius:16px;box-shadow:0 10px 24px rgba(201,164,92,.25)}
+.btn{background:linear-gradient(135deg,#e2c283,#b58a3f);color:#15110a;box-shadow:0 8px 22px rgba(201,164,92,.2)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.alt:hover:not(:disabled){border-color:var(--red);box-shadow:none}
+.tabs button[aria-selected="true"],.chip[aria-pressed="true"]{background:linear-gradient(135deg,#e2c283,#b58a3f);color:#15110a;box-shadow:none}
+.off{background:linear-gradient(135deg,#e2c283,#b58a3f);color:#15110a;transform:none;border-radius:16px;box-shadow:none}
+.toast{background:#e8d5a8;color:#15110a;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.deal::before{width:3px;background:linear-gradient(180deg,var(--red),transparent,var(--red));background-size:100% 200%;animation:flowy 4s linear infinite}
+.timer::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;animation:pulse 1.6s ease-in-out infinite}
+.rolecard.dealcard{background:linear-gradient(155deg,#2b2417,#0f0d09);border:1px solid rgba(201,164,92,.35);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.rolecard.shop{background:linear-gradient(155deg,#1d2230,#0c0e14);border:1px solid rgba(125,143,174,.35);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.rolecard::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px)}
+.rolecard .go{background:var(--red);color:#15110a;box-shadow:none}
+.rolecard .chairart{color:var(--red);opacity:.9;filter:none;animation:float 5s ease-in-out infinite}
+.rolecard.shop .chairart{color:var(--blue)}
+.mchar{color:var(--red);filter:none;animation:float 5s ease-in-out infinite}
+.empty .mchar,.ticket .mchar{color:var(--red)}
+.spark{width:10px;height:10px}
+.spark.s2{color:var(--blue)}
+#cats{scroll-snap-type:x proximity}#cats .chip{scroll-snap-align:start}
+.subtabs{order:0;position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:6;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px;margin:4px 0 10px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:1 0 auto;scroll-snap-align:center;border:0;border-radius:99px;padding:9px 16px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.subtabs button[aria-selected="true"]{background:linear-gradient(135deg,#e2c283,#b58a3f);color:#15110a}
+#shop[data-sub="offers"] .card:not(#postCard):not(#killCard):not(#repeatCard),#shop[data-sub="orders"] .card:not(#redeemCard),#shop[data-sub="insights"] .card:not(#dash):not(#earnCard):not(#crowdCard),#shop[data-sub="profile"] .card:not(#addCard):not(#gstCard){display:none}
+#shop .card,#account .card,#account .stats{animation:rise .45s both}
+@keyframes shine{to{background-position:-230% 0}}
+@keyframes flowy{to{background-position:0 200%}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@supports (animation-timeline:view()){
+.deal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+html::before{content:"";position:fixed;top:0;left:0;right:0;height:2px;z-index:50;background:var(--red);transform-origin:0 50%;animation:prog linear both;animation-timeline:scroll(root)}
+}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* burgundy + cream, minimal */
+html:root:root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#0F3C65;--muted:#53708c;--red:#0F3C65;--blue:#2f6aa3;--line:#e3e8ef;--ok:#0F3C65;color-scheme:light}
+body{background:var(--bg);font-size:15px}
+body::before,.blob,.fchair,.perks,.deal::before,#locSub,.hid,.rolecard>span:not(.go){display:none}
+main{max-width:620px}
+.meta{font-size:.85rem}
+label:not(.friend),h4{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card,.deal,.loc,.stat,.ticket{background:var(--surface);backdrop-filter:none;box-shadow:none;border:1px solid var(--line);border-radius:22px}
+.deal{padding:24px;margin:18px 0;animation:none}
+.deal:hover{transform:none;box-shadow:0 14px 34px rgba(15,60,101,.10)}
+.ticket{border-top:3px solid var(--ink)!important}
+.modal{background:rgba(15,60,101,.55)}
+#shop .card p.meta:not([id]),#account .card p.meta:not([id]){display:none}
+.wm em{background:linear-gradient(100deg,var(--red) 30%,#5b8fc2 50%,var(--red) 70%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text}
+.mark{background:var(--ink);color:#FFFFFF;box-shadow:none}
+.pole{background:linear-gradient(90deg,transparent,var(--ink),transparent)}
+.btn{background:var(--ink);color:#FFFFFF;box-shadow:none}
+.btn:hover:not(:disabled){transform:none;box-shadow:0 8px 20px rgba(15,60,101,.25)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.alt:hover:not(:disabled){box-shadow:none;background:rgba(15,60,101,.06)}
+.tabs{background:transparent;box-shadow:none;backdrop-filter:none}
+.tabs button[aria-selected="true"],.chip[aria-pressed="true"],.subtabs button[aria-selected="true"]{background:var(--ink);color:#FFFFFF;box-shadow:none}
+.chip{background:transparent}
+.subtabs{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.off{background:var(--ink);color:#FFFFFF;border-radius:99px;padding:6px 14px;font-size:1.1rem;transform:none;box-shadow:none}
+.off span{display:none}
+.toast{background:var(--ink);color:#FFFFFF;box-shadow:none}
+.badge.ok,.badge.mid,.badge.busy{background:rgba(15,60,101,.07);color:var(--ink)}
+.spark,.mchar,.empty .mchar,.ticket .mchar{color:var(--ink)}
+.role{background:var(--bg)}
+.rolegrid{gap:14px}
+.rolecard{min-height:200px;border-radius:26px}
+.rolecard::before,.rolecard::after{display:none}
+.rolecard.dealcard{background:var(--ink);color:#FFFFFF;border:0;box-shadow:0 24px 50px rgba(15,60,101,.28)}
+.rolecard.shop{background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:none}
+.rolecard b{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.7rem}
+.rolecard.dealcard .go{background:#FFFFFF;color:var(--ink)}
+.rolecard.shop .go{background:var(--ink);color:#FFFFFF}
+.rolecard.dealcard .chairart{color:#FFFFFF}
+.rolecard.shop .chairart{color:var(--ink)}
+.card:has(#aFavs){display:none}
+#login label[for="lName"],#lName{display:none}
+.rolewrap h2{font-size:2.4rem}
+.card:has(#aFavs){display:none}
+#login label[for="lName"],#lName{display:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="kBody" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12h40a5 5 0 0 1 5 5l-3 34H28l-3-34a5 5 0 0 1 5-5z"/><path d="M40 20v24M50 20v24M60 20v24" opacity=".45"/><rect x="18" y="55" width="64" height="9" rx="3"/><path d="M26 64v27M74 64v27M26 78h48" opacity=".7"/></g></symbol>
+<symbol id="kHappy" viewBox="0 0 100 100"><use href="#kBody"/></symbol>
+<symbol id="kSleep" viewBox="0 0 100 100"><use href="#kBody"/></symbol>
+<symbol id="kSpark" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></symbol>
+</defs></svg>
 <header>
   <h1 class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="currentColor" d="M28 8h44a6 6 0 0 1 6 6l-3 38H25L22 14a6 6 0 0 1 6-6zm-6 50h56a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5zm4 22h7l-3 16h-7zm40 0h7l3 16h-7z"/><path fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M39 30l8 8 15-16"/></svg></span><span class="wm"><small>Khali</small><em>Kursi</em></span><span class="sr"> Khali Kursi</span></h1>
-  <p>Empty chairs near you, filled at a discount. <span class="badge mid" style="margin:0 0 0 6px">Prototype</span></p>
+  <p style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:2px 0 0">Empty chairs, filled · Prototype</p>
   <p class="meta" id="who"></p>
   <div class="tabs hidden" id="tabs" role="tablist">
     <button role="tab" id="tabC" aria-selected="true">Deals</button>
@@ -237,7 +351,7 @@ body{background-attachment:scroll}
 <section id="customer" class="fx-closed">
   <div class="loc"><div><b id="locName">Ashta</b><div class="meta" id="locSub">Sample shops are placed around you. Tap Change to use GPS or type your area.</div></div><button class="chip" id="locBtn">Change</button></div>
   <label class="sr" for="search">Search offers</label>
-  <input id="search" type="search" placeholder="Search haircut, turf, laundry..." autocomplete="off">
+  <input id="search" type="search" placeholder="Search" autocomplete="off">
   <div class="filters" id="cats" role="group" aria-label="Category"></div>
   <p style="margin:2px 0 0"><button class="chip" id="fxBtn" aria-expanded="false">⚙ Filters &amp; sort</button></p>
   <div class="filters" id="filters"></div>
@@ -265,8 +379,8 @@ body{background-attachment:scroll}
   </div>
 </section>
 
-<section id="shop" class="hidden">
-  <p class="meta">Two steps: post an offer, then redeem customers with their PIN. Everything else is below.</p>
+<section id="shop" class="hidden" data-sub="offers">
+  <div class="subtabs" id="subtabs" role="tablist" aria-label="Shop sections"><button role="tab" data-sub="offers" aria-selected="true">Offers</button><button role="tab" data-sub="orders" aria-selected="false">Bookings</button><button role="tab" data-sub="insights" aria-selected="false">Insights</button><button role="tab" data-sub="profile" aria-selected="false">My shop</button></div>
   <div class="card fold closed" id="dash"><h2>Your shop at a glance</h2>
     <p class="meta">Showing <b id="dName"></b>. Switch shops in the offer form below.</p>
     <div class="stats">
@@ -349,11 +463,12 @@ body{background-attachment:scroll}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="ticket">
-    <h3 id="mTitle" style="margin:0">Seat booked</h3>
+    <svg class="mchar" aria-hidden="true" viewBox="0 0 100 100"><use href="#kHappy"/></svg><svg class="spark" style="left:26%;top:26px" aria-hidden="true" viewBox="0 0 24 24"><use href="#kSpark"/></svg><svg class="spark s2" style="right:24%;top:46px" aria-hidden="true" viewBox="0 0 24 24"><use href="#kSpark"/></svg>
+    <h3 id="mTitle" style="margin:0">Seat booked!</h3>
     <p class="meta" id="mInfo"></p>
     <div id="qr" class="qr" aria-hidden="true"></div>
     <div class="code" id="mCode"></div>
-    <p class="meta">Show this QR or say the 4-digit PIN at the shop. It holds your seat for 15 minutes.</p>
+    <p class="meta">Show this at the shop. Held for 15 minutes.</p>
     <button class="btn" id="mMap" style="margin-right:8px">Map &amp; reviews</button><button class="btn alt" id="mClose">Done</button>
   </div>
 </div>
@@ -362,7 +477,7 @@ body{background-attachment:scroll}
     <h3 id="iTitle" style="margin:0"></h3>
     <p class="meta" id="iMeta"></p>
     <div class="mapbox" id="iMap"></div>
-    <p class="meta">Rough distance from you. Open Google Maps for the real route and Google reviews.</p>
+    
     <div class="two"><a class="btn alt as" id="iDir" target="_blank" rel="noopener">Directions</a><a class="btn as" id="iGoogle" target="_blank" rel="noopener">Google reviews</a></div>
     <h4>Student reviews</h4>
     <div id="iRevs"></div>
@@ -376,32 +491,33 @@ body{background-attachment:scroll}
 </div>
 <div class="modal open" id="login" role="dialog" aria-modal="true" aria-labelledby="lTitle">
   <div class="ticket" style="border-top-color:var(--red);text-align:left;max-width:380px;max-height:92vh;overflow:auto">
+    <svg class="mchar l" aria-hidden="true" viewBox="0 0 100 100"><use href="#kHappy"/></svg><svg class="spark" style="left:96px;top:22px" aria-hidden="true" viewBox="0 0 24 24"><use href="#kSpark"/></svg>
     <h3 id="lTitle" style="margin:0">Sign in to Khali Kursi</h3>
-    <p class="meta">Book seats, redeem offers and post reviews.</p>
+    
     <label for="lName">Your name</label>
     <input id="lName" autocomplete="name" placeholder="Aarav Sharma">
-    <h4>Mobile number</h4>
+    <div class="hidden" id="phoneBlock"><h4>Mobile number</h4>
     <div class="two"><input id="lPhone" type="tel" inputmode="numeric" placeholder="98765 43210" autocomplete="off" aria-label="Mobile number"><button class="btn" id="lSend">Send OTP</button></div>
     <div id="otpBox" class="hidden">
-      <label for="lOtp">Enter the 4-digit OTP</label>
-      <div class="two"><input id="lOtp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn alt" id="lVerify">Verify</button></div>
+      <label for="lOtp">Enter the OTP</label>
+      <div class="two"><input id="lOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn alt" id="lVerify">Verify</button></div>
       <p class="meta" id="otpHint"></p>
     </div>
-    <p class="meta" style="text-align:center">or</p>
-    <button class="btn alt" id="lGoogle" style="width:100%">Continue with Google</button>
+    </div>
+    <button class="btn" id="lGoogle" style="width:100%;margin-top:14px">Continue with Google</button>
     <div id="gBox" class="hidden">
       <label for="lEmail">Google email</label>
       <div class="two"><input id="lEmail" type="email" placeholder="you@gmail.com" autocomplete="off"><button class="btn" id="lGo">Continue</button></div>
     </div>
-    <button class="btn" id="lDemo" style="width:100%;margin-top:12px">Try the demo in one tap</button>
+    <button class="btn alt" id="lDemo" style="width:100%;margin-top:10px">Try the demo in one tap</button>
     <p style="text-align:center;margin:14px 0 0"><button class="link" id="lGuest">Just look around (guest)</button></p>
-    <p class="meta">Demo sign-in. No real SMS or Google account is used.</p>
+    <p class="meta">Demo sign-in only.</p>
   </div>
 </div>
 <div class="modal" id="locModal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="ticket" style="border-top-color:var(--blue);text-align:left;max-width:380px">
     <h3 id="gTitle" style="margin:0">Set your location</h3>
-    <p class="meta">We show the closest empty seats first.</p>
+    
     <button class="btn" id="gpsBtn" style="width:100%">Use my current location (GPS)</button>
     <p class="meta" id="gpsStatus" role="status"></p>
     <h4>Pick an area</h4>
@@ -420,8 +536,8 @@ body{background-attachment:scroll}
     <h2 id="rlTitle">What brings you <em>here today?</em></h2>
     <p class="rolesub">Pick a side. You can switch anytime.</p>
     <div class="rolegrid">
-      <button class="rolecard dealcard" id="roleDeal"><svg class="chairart" aria-hidden="true"><use href="#chairIco"/></svg><span class="tag"><i></i>Live offers</span><span class="big">40% off</span><b>I want a deal</b><span>Grab empty seats near you, right now.</span><span class="go">Find deals <span aria-hidden="true">→</span></span></button>
-      <button class="rolecard shop" id="roleShop"><svg class="chairart" aria-hidden="true"><use href="#chairIco"/></svg><span class="tag"><i></i>For owners</span><span class="big">2 seats free</span><b>I run a shop</b><span>Fill your quiet hours with walk-ins.</span><span class="go">Open my shop <span aria-hidden="true">→</span></span></button>
+      <button class="rolecard dealcard" id="roleDeal"><svg class="chairart" aria-hidden="true" viewBox="0 0 100 100"><use href="#kHappy"/></svg><span class="tag"><i></i>Live offers</span><span class="big">40% off</span><b>I want a deal</b><span>Grab empty seats near you, right now.</span><span class="go">Find deals <span aria-hidden="true">→</span></span></button>
+      <button class="rolecard shop" id="roleShop"><svg class="chairart" aria-hidden="true" viewBox="0 0 100 100"><use href="#kHappy"/></svg><span class="tag"><i></i>For owners</span><span class="big">2 seats free</span><b>I run a shop</b><span>Fill your quiet hours with walk-ins.</span><span class="go">Open my shop <span aria-hidden="true">→</span></span></button>
     </div>
     <div class="perks">
       <div class="perk"><span aria-hidden="true">⏱️</span>Offers with live countdowns</div>
@@ -434,13 +550,13 @@ body{background-attachment:scroll}
 <div class="modal" id="gstModal" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
   <div class="ticket" style="border-top-color:var(--blue);text-align:left;max-width:380px">
     <h3 id="gsTitle" style="margin:0">Verify your GST number</h3>
-    <p class="meta">Shop owners must verify a GSTIN before they can add or manage a shop.</p>
+    
     <label for="gstIn">GSTIN (15 characters)</label>
     <input id="gstIn" maxlength="15" autocomplete="off" placeholder="23ABCPE1234F1Z5" style="text-transform:uppercase">
     <p id="gstMsg" class="meta" role="status"></p>
     <button class="btn" id="gstGo" style="width:100%">Verify GSTIN</button>
     <p style="text-align:center;margin:12px 0 0"><button class="link" id="gstDemo">Fill a sample GSTIN (demo)</button> &nbsp; <button class="link" id="gstBack">Back</button></p>
-    <p class="meta">This app checks the format, state code, PAN type and check digit. It does not call the government GST portal.</p>
+    <p class="meta">Checks format only, not the GST portal.</p>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -498,7 +614,7 @@ $("tabS").onclick = () => show("s");
 $("tabA").onclick = () => show("a");
 
 // Filters
-const filters = [["all","All"],["saved","Saved"],["zero","Zero wait"],["near","Within 1 km"],["half","40% off or more"]];
+const filters = [["all","All"],["zero","Zero wait"],["near","Within 1 km"],["half","40% off or more"]];
 function renderFilters(){
   $("filters").innerHTML = filters.map(([k,l]) =>
     `<button class="chip" data-k="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
@@ -525,15 +641,15 @@ function renderDeals(){
   $("deals").innerHTML = live.length ? live.map(d => {
     const s = shopOf(d.shop), f = !!friendOn[d.id] && d.seats >= 2, eff = d.off + (f ? FRIEND_OFF : 0), pay = Math.round(d.price*(100-eff)/100), w = s.paused ? {t:"Full, offers paused", c:"busy"} : waitBadge(s.wait);
     return `<article class="deal${s.paused ? " paused" : ""}">
-      <div><h3>${esc(s.name)} <button class="heart" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Save ${esc(s.name)}">${favs.has(s.id) ? "♥" : "♡"}</button></h3><div class="meta">${esc(d.svc)} · ${s.km} km · ~${eta(s.km)} · ${esc(s.area)}</div><div class="badge ${w.c}">${w.t}</div><div><button class="link" data-info="${s.id}">${stars(s.id)}</button> &nbsp; <a class="link" target="_blank" rel="noopener" href="${share(d, s, pay)}">Share on WhatsApp</a></div></div>
+      <div><h3>${esc(s.name)}</h3><div class="meta">${esc(d.svc)} · ${s.km} km</div>${s.paused || s.wait > 0 ? `<div class="badge ${w.c}">${w.t}</div>` : ""}<div><button class="link" data-info="${s.id}">${avg(s.id) ? "★ " + avg(s.id).toFixed(1) + " · " : ""}Details</button></div></div>
       <div class="off">${eff}%<br><span style="font-size:.8rem;font-weight:600">off</span></div>
       <div class="meta">${d.seats} seat${d.seats>1?"s":""} left</div>
       <div class="price"><s>₹${f ? d.price*2 : d.price}</s> <b style="color:var(--ink)">₹${f ? pay*2 : pay}</b>${f ? " for 2" : ""}</div>
-      ${d.seats >= 2 && !s.paused ? `<label class="friend"><input type="checkbox" data-friend="${d.id}" ${f ? "checked" : ""}> Bring a friend: extra 10% off (takes 2 seats)</label>` : ""}
+      ${d.seats >= 2 && !s.paused ? `<label class="friend"><input type="checkbox" data-friend="${d.id}" ${f ? "checked" : ""}> Bring a friend · extra 10% off</label>` : ""}
       <div class="row"><span class="timer" data-end="${d.ends}">${fmt(d.ends-now())}</span>
       <button class="btn" data-claim="${d.id}" ${s.paused ? "disabled" : ""}>${s.paused ? "Shop is full" : isGuest() ? "Sign in to book" : f ? "Book 2 seats" : "Book this seat"}</button></div>
     </article>`;
-  }).join("") : `<div class="empty">${q || cat !== "all" || filter !== "all" ? "Nothing matches. Try another word, category or filter." : "No open offers right now. Shops post new ones when a chair goes empty."}</div>`;
+  }).join("") : `<div class="empty"><svg class="mchar" aria-hidden="true" viewBox="0 0 100 100"><use href="#kSleep"/></svg><br>${q || cat !== "all" || filter !== "all" ? "Nothing matches. Try another word, category or filter." : "No open offers right now. Shops post new ones when a chair goes empty."}</div>`;
   $("deals").querySelectorAll("[data-claim]").forEach(b => b.onclick = () => claim(+b.dataset.claim));
   $("deals").querySelectorAll("[data-friend]").forEach(c => c.onchange = () => { friendOn[+c.dataset.friend] = c.checked; renderDeals(); });
   $("deals").querySelectorAll("[data-info]").forEach(b => b.onclick = () => openInfo(+b.dataset.info));
@@ -541,7 +657,7 @@ function renderDeals(){
 }
 
 function claim(id){
-  if(isGuest()){ toast("Sign in with your mobile number or Google to book."); askSignIn(); return; }
+  if(isGuest()){ toast("Sign in with Google to book."); askSignIn(); return; }
   if((noShows[user.name] || 0) >= 3){ toast("Booking is paused after 3 no-shows. Please contact the shop."); return; }
   const d = deals.find(x => x.id === id);
   if(!d || d.seats < 1 || d.ends <= now() || shopOf(d.shop).paused){ toast("That seat was just taken."); return renderDeals(); }
@@ -578,7 +694,7 @@ function renderQuick(){
 $("sCat").onchange = renderQuick;
 $("rCat").innerHTML = cats.slice(1).map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
 $("rAdd").onclick = () => {
-  if(isGuest()){ toast("Sign in with your mobile number or Google to add a shop."); askSignIn(); return; }
+  if(isGuest()){ toast("Sign in with Google to add a shop."); askSignIn(); return; }
   if(role !== "shop"){ toast("Only shop owners can add a shop."); return; }
   if(!user.gst){ toast("Verify your GST number first."); return; }
   if(!$("rOwn").checked){ toast("Confirm that you own or manage this shop."); return; }
@@ -786,7 +902,7 @@ let user = null, otp = "", phone = "", role = "";
 function renderWho(){
   const w = $("who");
   if(!user){ w.textContent = ""; return; }
-  w.innerHTML = `Signed in as <b>${esc(user.name)}</b> \u00b7 ${esc(user.via)} ${role ? "· " + (role === "shop" ? "Shop owner" : "Customer") + " " : ""}<button class="chip" id="swRole">Switch role</button> <button class="chip" id="logout">Log out</button>`;
+  w.innerHTML = `<b>${esc(user.name)}</b><span class="hid"> \u00b7 ${esc(user.via)} ${role ? "· " + (role === "shop" ? "Shop owner" : "Customer") + " " : ""}</span> <button class="chip" id="swRole">Switch</button> <button class="chip" id="logout">Log out</button>`;
   $("logout").onclick = logout;
   $("swRole").onclick = () => { $("rlName").textContent = user.name; $("rlAv").textContent = (String(user.name).trim()[0] || "K").toUpperCase(); $("roleModal").classList.add("open"); };
 }
@@ -796,7 +912,7 @@ function signIn(name, via){
   toast("Welcome, " + name + ".");
   $("rlName").textContent = name; $("rlAv").textContent = (String(name).trim()[0] || "K").toUpperCase(); if(!role) $("roleModal").classList.add("open");
 }
-function logout(){
+function logout(){ if(fb) fb.A.signOut(fb.au);
   user = null; role = ""; otp = ""; renderWho(); $("tabs").classList.add("hidden"); $("roleModal").classList.remove("open");
   ["lPhone", "lOtp", "lEmail"].forEach(i => $(i).value = "");
   $("otpBox").classList.add("hidden"); $("gBox").classList.add("hidden");
@@ -822,6 +938,41 @@ $("lGo").onclick = () => {
 };
 $("lGuest").onclick = () => signIn("Guest", "guest");
 $("lDemo").onclick = () => signIn("Demo Student", "demo");
+
+// ---- Firebase: real SMS codes + real Google accounts ----
+// Paste your Firebase web-app settings below. Leave apiKey empty to stay in demo mode.
+const FIREBASE_CONFIG = {apiKey:"AIzaSyB-wg63HADFWb8-tbcyfctuD162O1t0Cxo", authDomain:"khali-kursi.firebaseapp.com", projectId:"khali-kursi", storageBucket:"khali-kursi.firebasestorage.app", messagingSenderId:"13824619847", appId:"1:13824619847:web:75a1db7585e84a35788862"};
+let fb = null;
+(async () => {
+  if(!FIREBASE_CONFIG.apiKey) return;
+  try {
+    const B = "https://www.gstatic.com/firebasejs/10.14.1/";
+    const [{initializeApp}, A] = await Promise.all([import(B + "firebase-app.js"), import(B + "firebase-auth.js")]);
+    const au = A.getAuth(initializeApp(FIREBASE_CONFIG));
+    fb = {A, au, rv:null, conf:null};
+    A.onAuthStateChanged(au, u => {
+      if(!u || user) return;
+      const ph = u.phoneNumber;
+      signIn(u.displayName || $("lName").value.trim() || (ph ? "User " + ph.slice(-4) : "User"), ph ? "mobile " + ph.slice(0, 6) + "xxxx" + ph.slice(-2) : "Google");
+      user.uid = u.uid;
+    });
+    $("lSend").onclick = async () => {
+      const p = $("lPhone").value.replace(/\D/g, "").slice(-10);
+      if(!/^[6-9]\d{9}$/.test(p)){ toast("Enter a 10-digit Indian mobile number."); return; }
+      try {
+        if(!fb.rv) fb.rv = new A.RecaptchaVerifier(au, "lSend", {size:"invisible"});
+        fb.conf = await A.signInWithPhoneNumber(au, "+91" + p, fb.rv);
+        $("otpBox").classList.remove("hidden"); $("otpHint").textContent = "Code sent to +91 " + p.slice(0, 5) + " " + p.slice(5) + "."; $("lOtp").focus();
+      } catch(e){
+        toast(e.code === "auth/too-many-requests" ? "Too many tries. Please wait a while." : "Could not send the code. Check the number and try again.");
+        try { fb.rv.clear(); } catch(_){} fb.rv = null;
+      }
+    };
+    $("lVerify").onclick = async () => { try { await fb.conf.confirm($("lOtp").value.trim()); } catch(e){ toast("That code is wrong. Check it and try again."); } };
+    $("lGoogle").onclick = async () => { try { await A.signInWithPopup(au, new A.GoogleAuthProvider()); } catch(e){ if(e.code !== "auth/popup-closed-by-user") toast("Google sign-in did not finish. Try again."); } };
+    $("lDemo").classList.add("hidden"); document.querySelector("#login .ticket>p.meta:last-child").classList.add("hidden");
+  } catch(e){ fb = null; toast("Sign-in service unavailable. Showing demo mode."); }
+})();
 const CAMPUS = {lat:23.0776, lng:76.8512};
 let here = {lat:23.0188, lng:76.7222, gps:false}, shopPin = null;
 const areaList = [["VIT Bhopal", 23.0776, 76.8512], ["Kothri Kalan", 23.0830, 76.8560], ["Ashta", 23.0188, 76.7222], ["Sehore", 23.2000, 77.0833]];
@@ -938,7 +1089,7 @@ function setRole(r){
 $("roleDeal").onclick = () => setRole("customer");
 $("roleOut").onclick = logout;
 $("roleShop").onclick = () => {
-  if(isGuest()){ toast("Sign in with your mobile number or Google to run a shop."); $("roleModal").classList.remove("open"); askSignIn(); return; }
+  if(isGuest()){ toast("Sign in with Google to run a shop."); $("roleModal").classList.remove("open"); askSignIn(); return; }
   if(!user.gst){ $("gstMsg").textContent = ""; $("gstModal").classList.add("open"); $("gstIn").focus(); return; }
   setRole("shop");
 };
@@ -1021,6 +1172,7 @@ document.querySelectorAll(".card.fold").forEach(c => {
   h.tabIndex = 0; h.setAttribute("role", "button"); sync(); h.onclick = tg;
   h.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tg(); } };
 });
+$("subtabs").querySelectorAll("button").forEach(b => b.onclick = () => { $("shop").dataset.sub = b.dataset.sub; $("subtabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"}); });
 document.addEventListener("keydown", e => { if(e.key === "Escape") ["modal", "info", "locModal", "gstModal"].forEach(id => $(id).classList.remove("open")); });
 $("fxBtn").onclick = () => { const closed = $("customer").classList.toggle("fx-closed"); $("fxBtn").setAttribute("aria-expanded", !closed); };
 </script>
